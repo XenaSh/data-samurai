@@ -1,28 +1,26 @@
 ﻿I'm sorry, but an uncaught exception occurred.
 
 While running game code:
-  File "game/05_task3.rpy", line 139, in script
-    if not task3_wait_done:
-  File "game/05_task3.rpy", line 139, in <module>
-    if not task3_wait_done:
-NameError: name 'task3_wait_done' is not defined
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Home\\AppData\\Roaming/RenPy/DataSamurai-1782703894\\persistent.1795895342.tmp'
 
 -- Full Traceback ------------------------------------------------------------
 
 Full traceback:
-  File "game/05_task3.rpy", line 139, in script
-    if not task3_wait_done:
-  File "E:\renpy-8.0.2-sdk\renpy\ast.py", line 2115, in execute
-    if renpy.python.py_eval(condition):
-  File "E:\renpy-8.0.2-sdk\renpy\python.py", line 1083, in py_eval
-    return py_eval_bytecode(code, globals, locals)
-  File "E:\renpy-8.0.2-sdk\renpy\python.py", line 1076, in py_eval_bytecode
-    return eval(bytecode, globals, locals)
-  File "game/05_task3.rpy", line 139, in <module>
-    if not task3_wait_done:
-NameError: name 'task3_wait_done' is not defined
+  File "E:\renpy-8.0.2-sdk\renpy\bootstrap.py", line 274, in bootstrap
+    renpy.main.main()
+  File "E:\renpy-8.0.2-sdk\renpy\main.py", line 663, in main
+    renpy.persistent.update(True)
+  File "E:\renpy-8.0.2-sdk\renpy\persistent.py", line 397, in update
+    save()
+  File "E:\renpy-8.0.2-sdk\renpy\persistent.py", line 413, in save
+    renpy.loadsave.location.save_persistent(data)
+  File "E:\renpy-8.0.2-sdk\renpy\savelocation.py", line 494, in save_persistent
+    l.save_persistent(data)
+  File "E:\renpy-8.0.2-sdk\renpy\savelocation.py", line 345, in save_persistent
+    with open(fn_tmp, "wb") as f:
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Home\\AppData\\Roaming/RenPy/DataSamurai-1782703894\\persistent.1795895342.tmp'
 
 Windows-10-10.0.19044 AMD64
 Ren'Py 8.0.2.22081402
-DataSamurai 0.9-test1
-Sat Nov 28 01:02:25 2026
+DataSamurai 1.0
+Sun Nov 29 03:48:41 2026

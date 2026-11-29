@@ -2,7 +2,9 @@
 errors listed below, and try again.
 
 
-File "game/01_prologue.rpy", line 533: Indentation mismatch.
+File "game/00_core_config.rpy", line 103: expected 'word' not found.
+    default: default task1_noticed_anon = False
+           ^
 
 Ren'Py Version: Ren'Py 8.0.2.22081402
-Thu Nov 26 23:34:51 2026
+Sun Nov 29 09:43:25 2026

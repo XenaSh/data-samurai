@@ -8,7 +8,7 @@ style vscrollbar:
 default accuracy = 100
 default intuition = 100
 
-define TEST_BUILD = False
+define TEST_BUILD = True
 
 default remembered_alexander = False
 
@@ -95,10 +95,12 @@ default scalp_entry_price = 0.0
 
 default scalp_bank = 0
 
-define ending_accuracy_threshold = 220
-define ending_intuition_threshold = 160
+define ending_accuracy_threshold = 215
+define ending_intuition_threshold = 175
 
 default task2_intro_done = False
+default remembered_codex = False
+default task1_noticed_anon = False
 
 
 

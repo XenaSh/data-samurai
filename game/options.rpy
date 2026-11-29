@@ -13,7 +13,7 @@
 ## Символы "_()", окружающие название, отмечают его как пригодное для перевода.
 
 define config.name = _("DataSamurai")
-
+define config.default_fullscreen = True
 
 ## Определяет, показывать ли заголовок, данный выше, на экране главного меню.
 ## Установите на False, чтобы спрятать заголовок.
@@ -30,6 +30,15 @@ define config.version = "1.0"
 ## Для отделения абзацев оставляйте между ними пустую строку.
 
 define gui.about = _p("""
+Визуальная новелла о статистике, звёздах и пути одного самурая.
+
+Автор, сценарий и код: Оксана Шинкаренко
+
+Логотип и дизайн: Анна Бикеева
+
+Дизайн и промптинжиниринг: Ольга Качалова
+
+Музыка: сгенерирована нейросетью Suno
 """)
 
 
@@ -50,6 +59,9 @@ define config.has_sound = True
 define config.has_music = True
 define config.has_voice = False
 define config.rollback_enabled = False
+
+init python:
+    config.keymap["help"] = []
 
 
 ## Чтобы разрешить игроку тестировать громкость на звуковом или голосовом
@@ -112,8 +124,8 @@ define config.window = "auto"
 
 ## Переходы, используемые при показе и скрытии диалогового окна
 
-define config.window_show_transition = Dissolve(.2)
-define config.window_hide_transition = Dissolve(.2)
+define config.window_show_transition = Dissolve(.35)
+define config.window_hide_transition = Dissolve(.25)
 
 
 ## Стандартные настройки #######################################################

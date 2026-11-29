@@ -1,7 +1,7 @@
 # Зависит от 13b_hidden_quest_p2.rpy: HQ2_T, HQ2_Y, HQ2_FONT, hq2_points-логика не нужна.
 
-define HQ2P_FALS_MAX = 3
-define HQ2P_PRED_MAX = 4
+define HQ2P_FALS_MAX = 2
+define HQ2P_PRED_MAX = 2
 define HQ2P_MIN = 1
 
 default hq2_fals_wrong = 0

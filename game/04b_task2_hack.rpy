@@ -55,9 +55,9 @@ define HACK_GRPS = [
 define HACK_SEL_SQL = {"star": "*", "ev": "event, COUNT(*)", "wd": "weekday, COUNT(*)", "evwd": "event, weekday, COUNT(*)"}
 define HACK_GRP_SQL = {"none": "", "ev": "\nGROUP BY event", "wd": "\nGROUP BY weekday", "evwd": "\nGROUP BY event, weekday"}
 
-define HACK_MAX_POINTS = 8
+define HACK_MAX_POINTS = 10
 define HACK_MIN_POINTS = 1
-define HACK_ALARM_PENALTY = 2
+define HACK_ALARM_PENALTY = 3
 define HACK_REPLAY_INTRO = False
 
 default task2_sql_level = 0

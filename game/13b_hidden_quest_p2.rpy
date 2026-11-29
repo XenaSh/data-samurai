@@ -1,7 +1,7 @@
 # === 13b_hidden_quest_p2.rpy — скрытый квест, фаза 2: «Звёздный журнал» ===
 
 define HQ2_FONT = "fonts/JetBrainsMono-Regular.ttf"
-define HQ2_ACC_MAX = 5
+define HQ2_ACC_MAX = 2
 define HQ2_ACC_MIN = 1
 
 define HQ2_LOGS = [

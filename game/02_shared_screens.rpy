@@ -849,13 +849,13 @@ label nf_flash:
     window hide
     menu:
         "Попытаться разглядеть лицо.":
-            $ intuition += 5
+            $ intuition += 3
             jump memory_face
         "Попытаться вспомнить, что за книга.":
-            $ intuition += 3
+            $ intuition += 2
             jump memory_book
         "Спросить у Саши, что он помнит.":
-            $ intuition += 2
+            $ intuition += 1
             jump memory_ask_sasha
 
 
@@ -904,7 +904,7 @@ label memory_sasha_reveal:
         "Тебе хочется сказать так много, что ты не говоришь ничего."
         "Сейчас нужно не чувствовать и даже не думать. Действовать."
         player "Я позову его. Я потребую ответов!"
-        $ intuition += 10
+        $ intuition += 7
     else:
         sasha "..."
         sasha "Ты уже знаешь, да?"
@@ -915,7 +915,7 @@ label memory_sasha_reveal:
         "Тебе хочется сказать так много, что ты не говоришь ничего."
         "Сейчас нужно не чувствовать и даже не думать. Действовать."
         player "Я позову его. Я потребую ответов!"
-        $ intuition += 10
+        $ intuition += 7
     jump call_boss_menu
 
 

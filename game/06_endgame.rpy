@@ -769,7 +769,7 @@ label confrontation_round1:
             $ boss_belief = max(0, boss_belief - 34)
             show sprite_boss_default_avatar at boss_punch
             with hpunch
-            $ accuracy += 15
+            $ accuracy += 14
             window hide
             jump confrontation_round2
 
@@ -779,7 +779,7 @@ label confrontation_round1:
             "Стоп. Над усами у D больше десятка точек — хвост тяжёлый, нормальным это не назовёшь. Отклонение сработало вопреки этому, а не благодаря."
             call boss_doubt_reaction from _call_boss_doubt_reaction_1
             $ boss_belief = max(0, boss_belief - 11)
-            $ accuracy += 5
+            $ accuracy += 4
             window hide
             jump confrontation_round2
 
@@ -789,7 +789,7 @@ label confrontation_round1:
             "Стоп. Гистограмму выручки D мы не строили. Два горба там или нет, я не знаю. Я просто взял версию, которая понравилась."
             call boss_doubt_reaction from _call_boss_doubt_reaction_2
             $ boss_belief = max(0, boss_belief - 11)
-            $ accuracy += 5
+            $ accuracy += 4
             window hide
             jump confrontation_round2
 
@@ -805,7 +805,7 @@ label confrontation_round2:
             "Хотя я ни разу не проверял, совпадают ли даты выбросов с реальными акциями. А пики у D приходятся строго на среды — праздники так не работают."
             call boss_doubt_reaction from _call_boss_doubt_reaction_3
             $ boss_belief = max(0, boss_belief - 11)
-            $ accuracy += 5
+            $ accuracy += 4
             window hide
             jump confrontation_round3
 
@@ -816,7 +816,7 @@ label confrontation_round2:
             $ boss_belief = max(0, boss_belief - 34)
             show sprite_boss_default_avatar at boss_punch
             with hpunch
-            $ accuracy += 15
+            $ accuracy += 13
             window hide
             jump confrontation_round3
 
@@ -826,7 +826,7 @@ label confrontation_round2:
             "Стоп. Мы смотрели одни и те же три месяца по всем пяти магазинам: наблюдений у всех поровну, и число продаж у всех было похоже."
             call boss_doubt_reaction from _call_boss_doubt_reaction_4
             $ boss_belief = max(0, boss_belief - 11)
-            $ accuracy += 5
+            $ accuracy += 4
             window hide
             jump confrontation_round3
 
@@ -843,7 +843,7 @@ label confrontation_round3:
             $ boss_belief = max(0, boss_belief - 34)
             show sprite_boss_default_avatar at boss_punch
             with hpunch
-            $ accuracy += 15
+            $ accuracy += 13
             window hide
             jump arena_wrapup
 
@@ -853,7 +853,7 @@ label confrontation_round3:
             "Стоп. Для недельного цикла три месяца — это около тринадцати повторов. Проблема не в длине ряда, а в том, что сам цикл причину не объясняет."
             call boss_doubt_reaction from _call_boss_doubt_reaction_5
             $ boss_belief = max(0, boss_belief - 11)
-            $ accuracy += 5
+            $ accuracy += 4
             window hide
             jump arena_wrapup
 
@@ -864,7 +864,7 @@ label confrontation_round3:
             $ boss_belief = max(0, boss_belief - 34)
             show sprite_boss_default_avatar at boss_punch
             with hpunch
-            $ accuracy += 15
+            $ accuracy += 13
             window hide
             jump arena_wrapup
 

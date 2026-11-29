@@ -142,8 +142,8 @@ label crypto_p1_attempt:
     if crypto_p1_shift == crypto_p1_shift_correct:
         $ renpy.sound.play("audio/constellation_complete.mp3")
         $ crypto_p1_solved = True
-        $ accuracy += 3
-        $ intuition += 3
+        $ accuracy += 4
+        $ intuition += 5
         jump crypto_p1_after
     else:
         $ crypto_p1_attempts -= 1
