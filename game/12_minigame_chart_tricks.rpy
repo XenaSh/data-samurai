@@ -402,6 +402,7 @@ label chart_trick_round2_intro:
     sasha "Лапки-и-и-и."
     sasha "Могу, но не хочу."
     player "Тогда остаётся одно — посчитать самому."
+    "У тебя в голове оформилось подозрение..."
 
     jump chart_trick_round2_sum
 

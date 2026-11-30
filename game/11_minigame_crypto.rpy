@@ -255,6 +255,7 @@ label crypto_p2_giveup:
     sasha "Давай я. Здесь чаще всего встречается «[crypto_p2_top]», значит, это «О», и сдвиг [crypto_p2_shift_correct]."
     "[crypto_p2_result]"
     sasha "Метод рабочий, просто его надо довести до конца. В следующий раз получится."
+    player "Это было... позорно. Возвращаться мы к этому не будем."
     $ crypto_done = True
     jump chat_with_sasha_menu
 

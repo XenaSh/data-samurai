@@ -5,6 +5,7 @@ default d_extra = []
 default d_picked = []
 default revenue_correct = -1
 default task3_wait_done = False
+default news_from_chat = False
 
 screen desktop():
 
@@ -453,6 +454,7 @@ label task3_break_menu:
                 sasha "Там что-то про три отдела и три разных числа. Судя по тону, у них тоже не сошлось с первого раза."
             else:
                 sasha "Иди. Вернёшься, расскажешь, что там нового."
+            $ news_from_chat = True
             jump show_news
 
         "Ничего. Подожду.":
@@ -932,6 +934,130 @@ label show_news:
     else:
         "Новых новостей нет."
 
+    if news_from_chat:
+        $ news_from_chat = False
+        jump task3_news_talk
     jump desktop_loop
 
     return
+
+label task3_news_talk:
+    window show
+    sasha "Ну что, прочёл всё? Рассказывай, что тебя зацепило."
+    jump task3_news_menu
+
+label task3_news_more:
+    window show
+    sasha "Что-нибудь ещё зацепило?"
+    jump task3_news_menu
+
+label task3_news_menu:
+    window hide
+    menu:
+        "Про три отдела и три числа." if rank_score < 8 and "t3_news_depts" not in sasha_topics_seen:
+            $ mark_topic_seen("t3_news_depts")
+            window show
+            player "«Изобилие» пересмотрело методологию с нуля, и три отдела теперь считают одну выручку тремя способами. Получаются три числа."
+            sasha "Хах, могу себе представить. Один считает с налогом, другой без, третий по дате оплаты, а не по дате доставки."
+            player "И какое число верное?"
+            sasha "Все три. Ну, по-своему. Метрика без определения."
+            if task1_calc == "zero":
+                sasha "Тебе это знакомо: ты как-то посчитал сумму отклонений и получил ровно ноль. Формально честно, по смыслу пусто."
+            elif task1_calc == "range":
+                sasha "Ты сам однажды принял размах за отклонение. Теперь представь, что подобное делает целый отдел и никто в этом не признаётся."
+            else:
+                sasha "Ты бы определился с формулой сразу, я в тебя верю."
+            jump task3_news_more
+
+        "Про среднюю зарплату и выживших." if "t3_news_survivors" not in sasha_topics_seen:
+            $ mark_topic_seen("t3_news_survivors")
+            window show
+            player "Там пишут, что средняя зарплата выросла, а выживших стало меньше."
+            sasha "Классика. Знаешь же, как можно легко решить проблему бездомности?"
+            player "Догадываюсь..."
+            jump task3_news_more
+
+        "Про депутата и среду." if "t3_news_wed" not in sasha_topics_seen:
+            $ mark_topic_seen("t3_news_wed")
+            window show
+            player "Депутат хочет шестидневную рабочую неделю, потому что «среда это же середина»."
+            sasha "Всякая власть от бога кончится залпом Авроры."
+            if task2_q1_attempts == 0:
+                player "Среда... А я среду нашёл с первой попытки."
+                sasha "Намёк ясен, хочешь говорить о себе, а не о классовой борьбе."
+            else:
+                player "Среда... Я среду угадал не сразу."
+                sasha "Зато угадал по датам, а не по чувству «ну это же середина». Депутату до такого расти и расти."
+            jump task3_news_more
+
+        "Про «Изобилие» и то, чем мы считали." if "t3_news_tool" not in sasha_topics_seen:
+            $ mark_topic_seen("t3_news_tool")
+            window show
+            if task1_tool_used == "excel":
+                sasha "«Изобилие» назвало Excel секретным оружием аналитики. Акции разработчика не отреагировали, прошу заметить."
+                player "Я там, вообще-то, СТАНДОТКЛОН.В диктовал."
+                sasha "Вот и секретное оружие. Не хватало только пресс-релиза про тебя."
+            elif task1_tool_used == "python":
+                sasha "В «Изобилии» теперь без строчки кода на Python не открывают ни один магазин. Змея ни при чём, они подчеркнули."
+                player "Я диктовал numpy вслух. Это считается? Я внёс свой вклад?"
+                sasha "Считается. По-моему, ты положил начало тренду."
+            else:
+                sasha "Журналисты спросили «Изобилие», что помогает ему расти вдвое быстрее рынка, и услышали: глубокое понимание математики."
+                player "О, это про меня. Я там считал отклонение в уме, между прочим, на чистой математике."
+                sasha "Уже делаешь заголовки, друг мой."
+            jump task3_news_more
+
+        "Про аналитика и пришельцев." if "t3_news_alien" not in sasha_topics_seen:
+            $ mark_topic_seen("t3_news_alien")
+            window show
+            sasha "Там ещё один аналитик пришёл к выводу, что пришельцы существуют, и получил статуэтку «Самый узнаваемый личный бред года»."
+            if task2_hypothesis == "aliens":
+                player "Это про меня."
+                sasha "Хи-хи. "
+            elif task2_hypothesis == "tech":
+                player "Это явно не мой позор."
+                sasha "Да, ты у нас слишком скучный. Как вспомню, как ты предложил версию про технический сбой, так сразу зевать охота."
+            elif task2_hypothesis == "marketing":
+                player "Глупый аналитик. Если и нашёл что странное, то свалил бы всё на маркетинг."
+                sasha "Я помню, да, у тебя с маркетингом особые отношения."
+            elif task2_hypothesis == "hack":
+                player "К странному выводу он пришёл. Я бы в случае странностей ставил на хакеров."
+                sasha "Ближе к Земле, чем пришельцы. Статуэтка тебе и не светит."
+            else:
+                sasha "Тебе статуэтка и не светит."
+            jump task3_news_more
+
+        "Про оду и рифмы." if poem_done and "t3_news_poem" not in sasha_topics_seen:
+            $ mark_topic_seen("t3_news_poem")
+            window show
+            if poem_exact_count == 4:
+                sasha "В сети завирусилось видео, где ИИ-аватар читает оду про павер квери и DAX. Комментаторы разделились: одни в восторге, другие требуют повестку в суд."
+                player "Эй! Но рифмы были отличные!"
+                sasha "Я расстроен не меньше твоего"
+            else:
+                sasha "Неизвестный источник выложил оду про Excel с рифмами, которые не совсем рифмы. Акции Микромягкости рухнули."
+                player "У кого-то явно нет вкуса."
+                sasha "Не шарят за постмодернизм, да?"
+                player "Именно."
+            jump task3_news_more
+
+        "Про школьников и шифры." if crypto_done and "t3_news_crypto" not in sasha_topics_seen:
+            $ mark_topic_seen("t3_news_crypto")
+            window show
+            sasha "Эксперты пишут, что у школьников всплеск интереса к шифрам. «Внезапно» и «необъяснимо», говорят они."
+            player "Хм... с чего бы это?"
+            sasha "Скука на каникулах. Либо ты. Я бы поставил на скуку, но иногда хочется верить в тебя."
+            jump task3_news_more
+
+        "Про отозванный отчёт." if graph_trick_done and "t3_news_chart" not in sasha_topics_seen:
+            $ mark_topic_seen("t3_news_chart")
+            window show
+            sasha "«Изобилие» отозвала отчёт по опросу клиентов: в бухгалтерии кто-то наконец проверил, сходится ли сумма процентов."
+            player "Слу-у-ушай, да это же наша маленькая победа!"
+            sasha "Ура, 142%% повержены!"
+            jump task3_news_more
+
+        "Хватит новостей.":
+            window show
+            sasha "Согласен. После новостей у меня всегда ощущение, что мир считали три разных отдела."
+            jump task3_break_menu
